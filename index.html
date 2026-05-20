@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Quick Quiz For Asomy 💖</title>
+
+<style>
+
+body{
+  margin:0;
+  padding:0;
+  font-family:Arial;
+  background:linear-gradient(135deg,#ffb6c1,#ffc0cb,#ffe4e1);
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  transition:0.3s;
+}
+
+.shake{
+  animation:shake 0.4s;
+}
+
+@keyframes shake{
+
+  0%{transform:translateX(0);}
+  25%{transform:translateX(-10px);}
+  50%{transform:translateX(10px);}
+  75%{transform:translateX(-10px);}
+  100%{transform:translateX(0);}
+
+}
+
+.container{
+  .container{
+  background:white;
+  width:90%;
+  max-width:400px;
+  padding:30px;
+  border-radius:25px;
+  text-align:center;
+  box-shadow:0 0 20px rgba(0,0,0,0.2);
+  animation:pop 0.5s;
+  position:relative;
+  overflow:hidden;
+}
+
+.container::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+
+  background-size:cover;
+  background-position:center;
+  opacity:0.12;
+}
+
+.container *{
+  position:relative;
+  z-index:1;
+}
+  max-width:400px;
+  padding:30px;
+  border-radius:25px;
+  text-align:center;
+  box-shadow:0 0 20px rgba(0,0,0,0.2);
+  animation:pop 0.5s;
+  position:relative;
+}
+
+@keyframes pop{
+
+  from{
+    transform:scale(0.7);
+    opacity:0;
+  }
+
+  to{
+    transform:scale(1);
+    opacity:1;
+  }
+
+}
+
+h1{
+  color:#ff1493;
+}
+
+button{
+  width:100%;
+  padding:15px;
+  margin-top:15px;
+  border:none;
+  border-radius:15px;
+  background:#ff69b4;
+  color:white;
+  font-size:17px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#ff1493;
+  transform:scale(1.03);
+}
+
+.wrong{
+  margin-top:15px;
+  color:red;
+  font-size:22px;
+  font-weight:bold;
+}
+
+.hidden{
+  display:none;
+}
+
+img{
+  width:150px;
+  border-radius:20px;
+  margin:10px;
+}
+
+.heart{
+  position:absolute;
+  color:pink;
+  font-size:25px;
+  animation:fly 4s linear infinite;
+}
+
+@keyframes fly{
+
+  0%{
+    transform:translateY(100vh);
+    opacity:1;
+  }
+
+  100%{
+    transform:translateY(-100vh);
+    opacity:0;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="quizBox">
+
+<h1 id="question">
+Quick Quiz For Asomy 💖
+</h1>
+
+<div id="answers">
+
+<button onclick="checkAnswer(false)">
+Messi ⚽
+</button>
+
+<button onclick="checkAnswer(true)">
+You 🥹
+</button>
+
+<button onclick="checkAnswer(false)">
+Seafood 🍤
+</button>
+
+</div>
+
+<div class="wrong" id="wrong"></div>
+
+</div>
+
+<div class="container hidden" id="finalPage">
+
+<h1>
+pravo ya ro7y
+</h1>
+
+<h2>
+Officially Best man Ever 
+</h2>
+
+<p>
+بخخخ ،مشاعر كتير متلخبطه بس انا بحبك اوي وبحب وجودك فحياتي جدا، مواقف كتير اوي  بينا كفيله تخليني اقول وبكل ثقه اني اختارت راجل بجد راجل بيخاف عليا بيحبني وصايني انت م متخيل انت جميل ومريح وحنين قد اي بحبك اوي ويارب سنين العمر كلها ليك وكل سنه وانت معايا دايما ومبسوط ووسط اهلك ودايما محقق كل الل بتتمناه والسنه الجايه اشوف جايب البوليفارد الل هيجننك 😂❤️ بحبك يا بيه
+
+
+
+</div>
+
+<script>
+
+let step = 0;
+
+const questions = [
+
+{
+  question:"If I couldn't cook someday? 🍳",
+
+  answers:[
+
+    {
+      text:"I’m hungry idc 😒",
+      correct:false
+    },
+
+    {
+      text:"Order food and let you rest ❤️",
+      correct:true
+    },
+
+    {
+      text:"Get upset 😑",
+      correct:false
+    }
+
+  ]
+},
+
+{
+  question:"Choose between me, Boulevard motorcycle & BMW 🏍️",
+
+  answers:[
+
+    {
+      text:"Motorcycle 🏍️",
+      correct:false
+    },
+
+    {
+      text:"BMW 🚗",
+      correct:false
+    },
+
+    {
+      text:"YOU ❤️",
+      correct:true
+    }
+
+  ]
+}
+
+];
+
+function checkAnswer(correct){
+
+  if(correct == false){
+
+    navigator.vibrate(500);
+
+    document.body.style.background = "#ff4d4d";
+
+    document.body.classList.add("shake");
+
+    document.getElementById("wrong").innerHTML =
+    "😡 WRONG ANSWER 😡";
+
+    setTimeout(()=>{
+
+      document.body.style.background =
+      "linear-gradient(135deg,#ffb6c1,#ffc0cb,#ffe4e1)";
+
+      document.body.classList.remove("shake");
+
+    },500);
+
+    return;
+  }
+
+  nextQuestion();
+
+}
+
+function nextQuestion(){
+
+  if(step >= questions.length){
+
+    document.getElementById("quizBox")
+    .classList.add("hidden");
+
+    document.getElementById("finalPage")
+    .classList.remove("hidden");
+
+    return;
+  }
+
+  const current = questions[step];
+
+  document.getElementById("question")
+  .innerHTML = current.question;
+
+  let buttons = "";
+
+  current.answers.forEach(answer => {
+
+    buttons += `
+      <button onclick="checkAnswer(${answer.correct})">
+        ${answer.text}
+      </button>
+    `;
+
+  });
+
+  document.getElementById("answers")
+  .innerHTML = buttons;
+
+  document.getElementById("wrong")
+  .innerHTML = "";
+
+  step++;
+
+}
+
+function createHeart(){
+
+  const heart = document.createElement("div");
+
+  heart.classList.add("heart");
+
+  heart.innerHTML = "💖";
+
+  heart.style.left = Math.random() * 100 + "vw";
+
+  heart.style.animationDuration =
+  (Math.random() * 3 + 2) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(()=>{
+
+    heart.remove();
+
+  },4000);
+
+}
+
+setInterval(createHeart,500);
+
+</script>
+</body>
+</html> 
